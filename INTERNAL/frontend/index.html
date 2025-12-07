@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ride Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+    <div class="sidebar">
+        <h1>Uber CYOR(Choose Your Own Route)</h1>
+
+        <div class="card" id="login-section">
+            <h2>Login & Trip</h2>
+            <label>Rider name</label>
+            <input type="text" id="riderName" placeholder="Enter your name">
+
+            <label>Origin</label>
+            <select id="originSelect"></select>
+
+            <label>Destination</label>
+            <select id="destSelect"></select>
+
+            <button class="primary" onclick="doLogin()">Start</button>
+        </div>
+
+        <div class="card" id="route-section" style="display:none;">
+            <h2>Route Builder</h2>
+            <p class="hint">
+                Click on the map to build a route.<br>
+                Route must start at origin and follow the roads.
+            </p>
+            <button class="primary" onclick="clearRoute()">Clear route</button>
+            <button class="secondary" onclick="buildSuggestedRoute()">Suggested route</button>
+            <button class="secondary" onclick="resolveRoute()">Resolve distance & price</button>
+
+
+                <div id="result-section" style="display:none; margin-top:10px;">
+                    <div id="routeInfo"></div>
+                    <div id="priceInfo"></div>
+
+        <!-- NEW: Book ride button directly after resolve -->
+                    <button class="primary" style="margin-top:8px;" onclick="confirmRide()">
+                        Book ride
+                    </button>
+                </div>
+        </div>
+
+        <div class="card" id="ride-section" style="display:none;">
+            <h2>Ride Matching</h2>
+            <button class="primary" onclick="confirmRide()">Confirm ride</button>
+            <button class="secondary" onclick="checkStatus()">Check status</button>
+            <div id="rideStatus" class="status-text"></div>
+        </div>
+
+        <div class="card log-card">
+            <h2>Log</h2>
+            <pre id="log"></pre>
+        </div>
+    </div>
+
+    <div class="map-panel">
+        <h2 class="map-title">City Map</h2>
+        <canvas id="mapCanvas" width="900" height="550"></canvas>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
